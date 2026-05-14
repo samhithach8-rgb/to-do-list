@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - To-Do Pro{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fa-solid fa-check-double logo-icon"></i>
+                <h2>To-Do Pro</h2>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i> All Tasks
+                </li>
+                <li class="nav-item" data-filter="pending">
+                    <i class="fa-regular fa-clock"></i> Pending Tasks
+                </li>
+                <li class="nav-item" data-filter="completed">
+                    <i class="fa-solid fa-check-circle"></i> Completed
+                </li>
+                <li class="nav-item" data-filter="important">
+                    <i class="fa-solid fa-star"></i> Important
+                </li>
+                <li class="nav-item" data-filter="today">
+                    <i class="fa-solid fa-calendar-day"></i> Today
+                </li>
+                <li class="nav-item mobile-only" id="mobileLogout">
+                    <i class="fa-solid fa-sign-out-alt"></i> Logout
+                </li>
+            </ul>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span>{{ current_user.username }}</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-btn" title="Log Out"><i class="fa-solid fa-sign-out-alt"></i></a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar glass-panel">
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+            <div class="theme-toggle">
+                <button id="themeToggleBtn" class="icon-btn" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <h3>Today's Progress</h3>
+                <span id="progressText">0/0 Tasks</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+            </div>
+        </section>
+
+        <!-- Add Task Input -->
+        <section class="add-task-section glass-panel">
+            <form id="addTaskForm" class="add-task-form">
+                <button type="button" class="add-btn-icon"><i class="fa-solid fa-plus"></i></button>
+                <input type="text" id="newTaskTitle" placeholder="Add a new task..." required autocomplete="off">
+                <div class="task-options">
+                    <select id="newTaskPriority" title="Priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <input type="date" id="newTaskDate" title="Due Date">
+                </div>
+                <button type="submit" class="btn btn-primary add-btn">Add</button>
+            </form>
+        </section>
+
+        <!-- Task List Area -->
+        <section class="task-list-section">
+            <div class="task-header">
+                <h3 id="currentFilterTitle">All Tasks</h3>
+                <div class="task-count" id="taskCountBadge">0</div>
+            </div>
+            
+            <div class="task-list" id="taskList">
+                <!-- Tasks will be rendered here dynamically via JS -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                <h3>No tasks found</h3>
+                <p>You're all caught up! Add a new task to get started.</p>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
